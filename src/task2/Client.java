@@ -55,7 +55,7 @@ public class Client {
             System.out.println("Получено от сервера: " + serverMessage);
 
             // Отправляем имя на сервер
-            String userName = "Алексей";
+            String userName = "Alex";
             out.println(userName);
             System.out.println("Отправлено серверу: " + userName);
 

@@ -53,8 +53,9 @@ public class Server {
             );
 
             // Шаг 1: Запрашиваем имя клиента
-            out.println("Напишите ваше имя");
-            System.out.println("Отправлено клиенту: Напишите ваше имя");
+            // Согласно заданию, сервер спрашивает: "Write your name"
+            out.println("Write your name");
+            System.out.println("Отправлено клиенту: Write your name");
 
             // Читаем имя, отправленное клиентом
             // readLine() блокирует выполнение до получения данных
@@ -62,25 +63,29 @@ public class Server {
             System.out.println("Получено от клиента: " + userName);
 
             // Шаг 2: Спрашиваем, является ли клиент ребенком
-            out.println("Вы ребенок? (yes/no)");
-            System.out.println("Отправлено клиенту: Вы ребенок? (yes/no)");
+            // Согласно заданию, сервер спрашивает: "Are you child? (yes/no)"
+            out.println("Are you child? (yes/no)");
+            System.out.println("Отправлено клиенту: Are you child? (yes/no)");
 
             // Читаем ответ клиента
             String isChild = in.readLine();
             System.out.println("Получено от клиента: " + isChild);
 
             // Шаг 3: Отправляем приветственное сообщение в зависимости от ответа
+            // Согласно заданию:
+            // - если "yes": "Welcome to the kids area, %username%! Let's play!"
+            // - если "no": "Welcome to the adult zone, %username%! Have a good rest, or a good working day!"
             String welcomeMessage;
             if ("yes".equalsIgnoreCase(isChild)) {
                 // Если клиент ребенок, отправляем сообщение для детей
                 welcomeMessage = String.format(
-                    "Добро пожаловать в детскую зону, %s! Давайте играть!",
+                    "Welcome to the kids area, %s! Let's play!",
                     userName
                 );
             } else {
                 // Если клиент взрослый, отправляем сообщение для взрослых
                 welcomeMessage = String.format(
-                    "Добро пожаловать во взрослую зону, %s! Хорошего отдыха или продуктивного рабочего дня!",
+                    "Welcome to the adult zone, %s! Have a good rest, or a good working day!",
                     userName
                 );
             }
@@ -89,8 +94,9 @@ public class Server {
             System.out.println("Отправлено клиенту: " + welcomeMessage);
 
             // Шаг 4: Спрашиваем, хочет ли клиент продолжить общение
-            out.println("Хотите продолжить общение? (yes/no)");
-            System.out.println("Отправлено клиенту: Хотите продолжить общение? (yes/no)");
+            // Дополнительный шаг для расширения диалога до 5 шагов
+            out.println("Would you like to continue? (yes/no)");
+            System.out.println("Отправлено клиенту: Would you like to continue? (yes/no)");
 
             // Читаем ответ клиента
             String continueChat = in.readLine();
@@ -98,11 +104,11 @@ public class Server {
 
             // Шаг 5: Отправляем финальное сообщение
             if ("yes".equalsIgnoreCase(continueChat)) {
-                out.println("Отлично! Будем рады общению с вами!");
-                System.out.println("Отправлено клиенту: Отлично! Будем рады общению с вами!");
+                out.println("Great! We'll be happy to chat with you!");
+                System.out.println("Отправлено клиенту: Great! We'll be happy to chat with you!");
             } else {
-                out.println("До свидания! Хорошего дня!");
-                System.out.println("Отправлено клиенту: До свидания! Хорошего дня!");
+                out.println("Goodbye! Have a nice day!");
+                System.out.println("Отправлено клиенту: Goodbye! Have a nice day!");
             }
 
             // Закрываем потоки и соединение
